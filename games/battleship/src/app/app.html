@@ -1,0 +1,138 @@
+@if (gameMode() === 'menu') {
+  <div class="menu">
+    @if (theme() === 'new-year') {
+      <div class="snow-decoration" aria-hidden="true"></div>
+    }
+    <div class="menu-body">
+      <div class="menu-brand">
+        @if (family) { <a href="/" class="family-hub-link">‹ Все игры</a> }
+        <svg class="menu-emblem" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+        </svg>
+        <h1 class="menu-title">Морской бой</h1>
+        <p class="menu-sub">Стратегическая морская игра</p>
+      </div>
+      <img class="harbor-art"
+        [src]="theme() === 'new-year' ? 'harbor-winter.webp' : 'harbor.webp'"
+        [attr.srcset]="theme() === 'new-year' ? 'harbor-winter-480.webp 480w, harbor-winter.webp 1200w' : null"
+        sizes="(max-width:680px) calc(100vw - 72px), 480px"
+        width="1200" height="800" alt="" aria-hidden="true" />
+      <div class="menu-buttons">
+        <button type="button" class="menu-btn" (click)="startSinglePlayer()">
+          <svg class="menu-btn-icon" aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" x2="10" y1="11" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/>
+            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+          </svg>
+          <span class="menu-btn-label">Один игрок</span>
+          <span class="menu-btn-desc">Против искусственного интеллекта</span>
+        </button>
+        <button type="button" class="menu-btn" (click)="startMultiplayer()">
+          <svg class="menu-btn-icon" aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="menu-btn-label">Два игрока</span>
+          <span class="menu-btn-desc">Онлайн мультиплеер</span>
+        </button>
+        <fieldset class="theme-switch">
+          <legend>Тема оформления</legend>
+          <div class="theme-options">
+            <label class="theme-option">
+              <input type="radio" name="game-theme" value="classic"
+                [checked]="theme() === 'classic'" (click)="selectTheme('classic')" (change)="selectTheme('classic')" />
+              <span>Классическая</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="game-theme" value="new-year"
+                [checked]="theme() === 'new-year'" (click)="selectTheme('new-year')" (change)="selectTheme('new-year')" />
+              <span>Новогодняя</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+}
+
+@if (gameMode() === 'singleplayer') {
+  <div class="game">
+    <header class="topbar">
+      <div class="topbar-left">
+        <svg class="topbar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+        </svg>
+        <h1 class="topbar-title">Морской бой</h1>
+      </div>
+      <div class="topbar-center">
+        <app-status
+          [message]="gameService.message()"
+          [isPlayerTurn]="gameService.isPlayerTurn()"
+          [phase]="gameService.phase()"
+        />
+      </div>
+      <div class="topbar-right">
+        <button class="btn-ghost" aria-label="Меню" (click)="backToMenu()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="btn-ghost-text">Меню</span>
+        </button>
+      </div>
+    </header>
+
+    @if (gameService.isPaused()) {
+      <div class="pause-overlay">
+        <div class="pause-card">
+          <div class="pause-title">Пауза</div>
+          <p class="pause-hint">Игра приостановлена</p>
+          <button class="btn-primary" (click)="onResume()">Продолжить</button>
+        </div>
+      </div>
+    }
+
+    @if (gameService.phase() === 'placement') {
+      <main class="game-scroll">
+        <app-fleet-placement
+          [board]="gameService.playerBoard()"
+          (boardChange)="gameService.setPlacementBoard($event)"
+          (confirm)="onStartGame()">
+          <label fleet-options class="difficulty-option">
+            Сложность
+            <select #difficulty [value]="gameService.difficulty()" (change)="gameService.setDifficulty($any(difficulty.value))">
+              <option value="easy">Лёгкая</option><option value="medium">Средняя</option><option value="hard">Сложная</option>
+            </select>
+          </label>
+        </app-fleet-placement>
+      </main>
+    } @else {
+      <main class="game-scroll">
+        <div class="combat-shell">
+          <app-combat-boards
+            [ownBoard]="gameService.playerBoard()" [enemyBoard]="gameService.aiBoard()"
+            [myTurn]="gameService.isPlayerTurn()"
+            [canShoot]="gameService.phase() === 'playing' && gameService.isPlayerTurn()"
+            [ownHealth]="gameService.playerHealth()" [enemyHealth]="gameService.aiHealth()"
+            [shots]="gameService.playerShots()" [hits]="gameService.playerHits()"
+            (shot)="gameService.playerShoot($event.row, $event.col)" />
+          <app-controls [phase]="gameService.phase()" [difficulty]="gameService.difficulty()"
+            [isPlayerTurn]="gameService.isPlayerTurn()" [playerShots]="gameService.playerShots()"
+            [playerHits]="gameService.playerHits()" [aiShots]="gameService.aiShots()"
+            [aiHits]="gameService.aiHits()" [playerHealth]="gameService.playerHealth()"
+            [aiHealth]="gameService.aiHealth()" [score]="gameService.score()"
+            [level]="gameService.level()" [winner]="gameService.winner()"
+            (pause)="onPause()" (resume)="onResume()" (restart)="onRestart()" (nextLevel)="onNextLevel()" />
+        </div>
+      </main>
+    }
+  </div>
+}
+
+@if (gameMode() === 'multiplayer') {
+  @if (mpService.phase() === 'idle' || mpService.phase() === 'waiting' || mpService.phase() === 'lobby') {
+    <div class="mp-screen">
+      <app-lobby [initialCode]="requestedRoomCode()" (onBack)="backToMenu()" />
+    </div>
+  } @else {
+    <app-multiplayer-game (onLeave)="onMpLeave()" />
+  }
+}

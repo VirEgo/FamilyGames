@@ -1,0 +1,10 @@
+import { root, game, npm } from './run.mjs';
+npm(game('bingo'), ['run', 'typecheck']);
+npm(game('bingo'), ['test']);
+npm(game('battleship'), ['exec', '--', 'tsc', '--project', 'tsconfig.app.json', '--noEmit']);
+npm(game('battleship'), ['exec', '--', 'tsc', '--project', 'tsconfig.spec.json', '--noEmit']);
+npm(game('battleship'), ['test']);
+npm(game('battleship'), ['run', 'test:server']);
+npm(game('wizard'), ['run', 'typecheck']);
+npm(game('wizard'), ['test']);
+npm(root, ['run', 'test:integration']);

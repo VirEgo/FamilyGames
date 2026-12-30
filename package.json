@@ -1,0 +1,20 @@
+{
+  "name": "family-games",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Three cozy family games, one Node HTTP service.",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/install.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node server/index.mjs",
+    "test": "node scripts/test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

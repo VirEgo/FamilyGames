@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-server/
+dist-family-server/
+.angular/
+coverage/
+artifacts/
+*.log
+.env
+.env.*
+!.env.example
+
+# Local QA and tooling (not deployment input).
+progress.md
+*.tsbuildinfo
+*.local
+playwright-report/
+test-results/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Historical standalone workflow files are not part of this deployment.
+/games/*/.github/
+/games/battleship/server/render.yaml

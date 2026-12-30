@@ -1,0 +1,37 @@
+name: Verify Family Games
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-family-games-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Hosted public workflows are free; do not silently move to private billing.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            games/bingo/package-lock.json
+            games/battleship/package-lock.json
+            games/battleship/server/package-lock.json
+            games/wizard/package-lock.json
+      - run: npm ci --include=dev --no-fund
+      - run: npm run setup
+      - run: npm run build
+      - run: npm test

@@ -1,0 +1,153 @@
+/* A small, illustrated game table: the room controls always come before the art on phones. */
+.home .site-header {
+  width: min(calc(100% - 24px), calc(var(--container) + 32px));
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 8px clamp(12px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.home .brand__tag { display: none; }
+.home .brand__name { font: 900 1.24rem/1.1 var(--font-body); }
+.home .site-header__actions .btn, .home .site-header__actions .icon-button {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.hero {
+  display: grid;
+  grid-template-areas: 'copy' 'form' 'art';
+  gap: 18px;
+  padding: 28px 0 0;
+}
+.hero__copy { grid-area: copy; min-width: 0; }
+.hero__title {
+  font: 950 clamp(2.5rem, 8.8vw, 5rem)/1.02 var(--font-body);
+  letter-spacing: -.055em;
+  color: #513827;
+}
+.hero__lead {
+  max-width: 36ch;
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.4vw, 1.38rem);
+  font-weight: 780;
+  line-height: 1.32;
+}
+.hero__intro {
+  max-width: 46ch;
+  margin-top: 9px;
+  color: var(--ink-soft);
+  font-size: .99rem;
+  line-height: 1.5;
+}
+.hero-art {
+  grid-area: art;
+  display: block;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: clamp(19px, 2.6vw, 32px);
+  border: 1px solid #c0a789;
+  background: #e8d5b9;
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 1.55;
+}
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 56%; }
+.hero__form { grid-area: form; min-width: 0; }
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: clamp(17px, 2.2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.entry-card__head { display: flex; align-items: center; gap: 12px; }
+.entry-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 14px;
+  color: var(--butter-strong);
+  background: var(--butter-soft);
+}
+.entry-card__title { font: 900 clamp(1.35rem, 3vw, 1.78rem)/1.15 var(--font-body); letter-spacing: -.035em; }
+.entry-card__subtitle { margin-top: 3px; color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.entry-code { overflow: hidden; }
+.entry-code__inner { padding: 2px 3px 4px; }
+.entry-switch, .entry-note {
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+  line-height: 1.4;
+}
+.entry-switch { min-height: 24px; }
+.entry-switch .link-button { font-size: inherit; }
+.entry-note { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 10px 6px 0; font-size: .78rem; }
+.entry-note svg { flex: none; align-self: flex-start; margin-top: 1px; color: var(--mint-strong); }
+.entry-status { margin: 0; padding: 10px 12px; border-left: 3px solid var(--butter-deep); background: var(--butter-soft); color: var(--ink-soft); font-size: .85rem; }
+.how { margin-top: clamp(30px, 4vw, 54px); }
+.how__head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 15px; }
+.how__head .eyebrow { color: var(--accent-deep); }
+.how__head h2 { margin-top: 3px; font: 900 clamp(1.4rem, 2.7vw, 2rem)/1.18 var(--font-body); letter-spacing: -.035em; }
+.how__lead { max-width: 42ch; color: var(--muted); font-size: .9rem; }
+.how__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.how-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: clamp(15px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.how-card__art { display: grid; place-items: center; flex: none; width: 50px; height: 55px; border-radius: 14px; background: var(--mint-soft); }
+.how-card:nth-child(2) .how-card__art { background: var(--peach-soft); }
+.how-card:nth-child(3) .how-card__art { background: var(--butter-soft); }
+.how-card__art svg { width: 78%; height: 78%; }
+.how-card__number { display: block; color: var(--accent-deep); font-size: .68rem; font-weight: 900; letter-spacing: .12em; }
+.how-card h3 { margin: 1px 0 5px; font: 850 1.13rem/1.18 var(--font-body); letter-spacing: -.035em; }
+.how-card p { color: var(--ink-soft); font-size: .88rem; line-height: 1.42; }
+@media (min-width: 680px) {
+  .hero {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.13fr);
+    grid-template-areas: 'copy art' 'form art';
+    align-content: start;
+    gap: 21px clamp(20px, 3vw, 42px);
+    padding-block-start: clamp(26px, 3vw, 42px);
+  }
+  .hero__title { font-size: clamp(2.7rem, 5.1vw, 4.8rem); }
+  .hero-art { min-height: 100%; aspect-ratio: auto; }
+  .hero-art img { position: absolute; inset: 0; }
+  .how__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .how-card { flex-direction: column; }
+}
+/* Keep the ceramic ghost, books and pumpkin in the narrow portrait crop. */
+@media (min-width: 680px) and (max-width: 999px) {
+  .hero-art img { object-position: 84% center; }
+}
+@media (min-width: 1000px) {
+  .how-card { flex-direction: row; }
+}
+@media (max-width: 679px) {
+  .hero__intro { margin-top: 6px; }
+  .how__head { display: block; }
+  .how__lead { margin-top: 7px; }
+}
+@media (max-width: 360px) {
+  .home .site-header { margin-top: 8px; min-height: 52px; padding-block: 4px; }
+  .hero { padding-top: 19px; gap: 13px; }
+  .hero__copy .hero__lead { margin-top: 8px; }
+  .entry-card { gap: 10px; padding: 15px; }
+  .entry-card__icon { display: none; }
+}
+
+.family-hub-link { white-space:nowrap; text-decoration:none; min-height:44px; }

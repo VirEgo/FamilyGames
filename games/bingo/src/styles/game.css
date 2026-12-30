@@ -1,0 +1,282 @@
+/* The room is a tabletop, with a playing ticket and the caller's deck. */
+.room { display: flex; flex-direction: column; min-height: 100dvh; }
+.room-header {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 76px; gap: 12px; padding-block: 14px 6px;
+}
+.room-header .brand { min-width: 0; }
+.room-header__actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.code-chip {
+  display: inline-flex; gap: 8px; align-items: center; min-height: 44px;
+  padding: 8px 13px; border: 1px solid var(--line-strong); border-radius: 12px;
+  background-color: var(--surface); color: var(--ink);
+}
+.code-chip:hover { background-color: var(--surface-soft); }
+.code-chip__label, .turn-strip__deck-label, .game__history-label, .reveal__eyebrow {
+  font-size: .64rem; font-weight: 800; line-height: 1.15;
+  text-transform: uppercase; letter-spacing: .095em;
+}
+.code-chip__label { color: var(--muted); }
+.code-chip__code { font: 700 .9rem/1 var(--font-display); letter-spacing: .09em; }
+.code-chip svg { color: var(--accent-deep); }
+.room-main { width: 100%; flex: 1; padding-bottom: 30px; }
+.game { padding-block: clamp(8px, 2.3vw, 28px) 20px; }
+.game__layout {
+  display: grid; align-items: start; gap: 10px;
+  grid-template-areas: 'side' 'board' 'notes'; grid-template-columns: minmax(0, 1fr);
+  max-width: min(520px, max(296px, calc(100svh - 288px))); margin-inline: auto;
+}
+.game__side { grid-area: side; display: grid; gap: 8px; min-width: 0; }
+.game__board-panel, .game__draw, .game__notes {
+  border: 1px solid var(--line-strong);
+  border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-card); min-width: 0;
+}
+.game__board-panel { grid-area: board; padding: clamp(9px, 1.5vw, 18px); }
+.game__board-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 6px; margin-bottom: clamp(8px, 1.5vw, 16px);
+}
+.game__board-head .card-label { color: var(--accent-deep); font-size: .64rem; }
+.game__board-title { margin: 3px 0 0; font: 700 clamp(1.35rem, 3.2vw, 2rem)/1.04 var(--font-story, Georgia, serif); }
+.game__board-head .soft-badge {
+  padding: 5px 9px; gap: 4px; background: var(--mint-soft); color: var(--mint-strong); font-size: .73rem;
+}
+.game__board-head .soft-badge svg { color: inherit; }
+.game__board-wrap {
+  padding: clamp(5px, .9vw, 10px);
+  border: 1px solid #c7b697; border-radius: 10px;
+  background-color: #e4d7bd;
+}
+.game__board-wrap--searching { border-color: var(--accent); }
+
+/* Participants flank the count like inked labels on the deck box. */
+.turn-strip {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 4px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 14px;
+  background-color: var(--surface);
+}
+.turn-player {
+  display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px;
+  padding: 4px; border-radius: 10px; text-align: left;
+}
+.turn-player__info { display: grid; align-content: center; min-width: 0; gap: 2px; }
+.turn-player__name {
+  overflow: hidden; color: var(--ink); font-size: .88rem; font-weight: 850;
+  text-overflow: ellipsis; white-space: nowrap; line-height: 1.15;
+}
+.turn-player__status { display: inline-flex; min-width: 0; align-items: center; gap: 4px; font-size: .69rem; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.turn-player__status-text { min-width: 0; }
+.turn-player__dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background-color: #a7a097; }
+.turn-player__peek {
+  display: grid; gap: 1px; align-content: center; justify-items: center; flex: none; width: 30px; height: 33px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+  color: var(--lilac-strong); font-size: .59rem; line-height: 1; font-weight: 800;
+}
+.turn-player--button:hover { background-color: var(--lilac-soft); }
+.turn-player.is-active { background-color: var(--mint-soft); }
+.turn-player.is-active .turn-player__status { color: var(--mint-strong); }
+.turn-player.is-active .turn-player__dot { background-color: var(--mint-strong); }
+.turn-player.is-offline .turn-player__name { color: var(--muted); }
+.turn-player--empty { font-size: .77rem; color: var(--muted); }
+.turn-player .avatar { width: 28px; height: 28px; border-radius: 50%; font-size: .8rem; }
+.turn-strip__deck { display: grid; place-items: center; align-content: center; min-width: 42px; padding: 2px 3px; color: var(--ink); }
+.turn-strip__deck-count { font: 700 1.13rem/1.05 var(--font-display); font-variant-numeric: tabular-nums; }
+.turn-strip__deck-label { margin-top: 3px; font-size: .55rem; color: var(--muted); }
+
+/* Keeping the action and timer in one slot keeps the ticket still when the draw lands. */
+.game__draw { padding: clamp(8px, 1.5vw, 16px); }
+.reveal {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas: 'stage action' 'chips chips'; gap: 6px 9px;
+}
+.reveal__stage {
+  grid-area: stage; position: relative; width: 100%; min-width: 0; height: 60px; perspective: 900px;
+}
+.reveal__card {
+  position: absolute; inset: 0; display: grid; align-content: center;
+  border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden;
+  backface-visibility: hidden;
+}
+.reveal__card--front {
+  display: grid; grid-template-columns: minmax(0, 45px) minmax(0, 1fr);
+  grid-template-areas: 'art eyebrow' 'art name'; gap: 2px 5px; padding: 4px 5px;
+  background: color-mix(in srgb, var(--tone-bg) 48%, var(--surface)); border-color: var(--tone-edge);
+}
+.reveal__eyebrow { grid-area: eyebrow; display: flex; gap: 4px; align-items: center; align-self: end; color: var(--tone-strong); font-size: .57rem; }
+.reveal__eyebrow svg { display: none; }
+.reveal__art { grid-area: art; align-self: center; width: 100%; }
+.reveal__art svg { width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal__card--front { animation: revealInk .15s ease-out; }
+  @keyframes revealInk { from { opacity: .93; } to { opacity: 1; } }
+}
+.reveal__name {
+  grid-area: name; align-self: start; font: 700 clamp(1rem, 3vw, 1.15rem)/1.1 var(--font-story, Georgia, serif);
+  color: var(--ink); overflow-wrap: anywhere;
+}
+.reveal__shine { display: none; }
+.reveal__card--back {
+  display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px;
+  border-color: #756673; background: #796c79; color: #fff6db;
+}
+.reveal__card--back::before {
+  content: ''; position: absolute; inset: 3px; border: 1px solid #bcacaa; border-radius: 6px;
+  pointer-events: none;
+}
+.reveal__back-moon { width: 34px; height: 34px; flex: none; }
+.reveal__back-text { max-width: 12ch; font: 700 .78rem/1.25 var(--font-display); }
+.reveal__back-star { position: absolute; width: 3px; height: 3px; background: #f1d8ae; rotate: 45deg; }
+.reveal__back-star--one { left: 13%; top: 16%; }
+.reveal__back-star--two { right: 12%; bottom: 14%; }
+.reveal__back-star--three { left: 22%; bottom: 19%; }
+.reveal__action { grid-area: action; min-width: 0; }
+.game__draw-button, .game__finished {
+  min-height: 46px; gap: 5px; padding: 6px 8px; font-size: .81rem; white-space: normal;
+}
+.game__draw-button svg { width: 16px; }
+.game__draw-button:disabled { opacity: 1; background: var(--surface-soft); border: 1px solid var(--line); color: var(--muted); box-shadow: none; }
+.game__draw-label { overflow-wrap: anywhere; }
+.game__finished { display: flex; align-items: center; justify-content: center; background: var(--butter-soft); border-radius: 10px; color: var(--butter-strong); }
+.reveal__chips { grid-area: chips; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; min-height: 19px; }
+.result-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 19px; padding: 2px 6px;
+  border-radius: 5px; background: var(--surface-soft); color: var(--ink-soft); font-size: .7rem; font-weight: 750; line-height: 1.25;
+}
+.result-chip__dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; }
+.result-chip--hit { background: var(--mint-soft); color: var(--mint-strong); }
+.result-chip--search { background: var(--butter-soft); color: var(--butter-strong); }
+.result-chip--missed { background: var(--rose-soft); color: var(--rose-strong); }
+.result-chip--idle { color: var(--muted); background: transparent; letter-spacing: .025em; }
+.search-timer { display: grid; gap: 4px; min-height: 46px; align-content: center; padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--mint-strong); background: var(--mint-soft); }
+.search-timer__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 5px; }
+.search-timer__label { display: inline-flex; align-items: center; gap: 3px; font-size: .67rem; font-weight: 750; line-height: 1; }
+.search-timer__label svg { width: 11px; height: 11px; }
+.search-timer__seconds { white-space: nowrap; font-size: .9rem; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1; }
+.search-timer__track { overflow: hidden; height: 4px; border-radius: 2px; background: #b6c8b7; }
+.search-timer__bar { display: block; width: 100%; height: 100%; transform-origin: left center; background: currentColor; transition: transform .08s linear; }
+.search-timer--urgent { background: var(--rose-soft); color: var(--rose-strong); }
+.search-timer--urgent .search-timer__track { background: #d7bcbd; }
+
+.game__notes { grid-area: notes; display: grid; gap: 10px; padding: 12px 14px; }
+.game__draw-hint { color: var(--ink-soft); font-size: .85rem; line-height: 1.45; }
+.game__history { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.game__draw-hint + .game__history { border-top: 1px dashed var(--line-strong); padding-top: 9px; }
+.game__history-label { color: var(--muted); }
+.game__history-list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; min-height: 27px; }
+.history-token {
+  display: grid; place-items: center; width: clamp(24px, 4vw, 35px); aspect-ratio: 1; padding: 2px;
+  border-radius: 5px; border: 1px solid var(--tone-edge); background: color-mix(in srgb, var(--tone-bg) 58%, var(--surface));
+}
+.history-token svg { width: 100%; height: auto; }
+.game__history-empty { font-size: .78rem; color: var(--muted); }
+
+/* A printed ticket instead of a full-screen flash before the first turn. */
+.curtain {
+  position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; padding: 18px;
+  background-color: #eee3d2; background-image: repeating-linear-gradient(45deg, transparent 0 8px, #e9dccb 8px 9px);
+  color: var(--ink);
+}
+.curtain__blob { display: none; }
+.curtain__content {
+  position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center;
+  width: min(100%, 380px); min-height: min(76svh, 390px); gap: 12px; padding: 26px 18px;
+  border: 1px solid #bca68d; border-radius: 18px; background: var(--surface);
+  box-shadow: 3px 5px 0 #d9c9b2; text-align: center;
+}
+.curtain__content::before { content: ''; position: absolute; inset: 8px; z-index: -1; border: 1px dashed #cdb998; border-radius: 12px; }
+.curtain__eyebrow { color: var(--accent-deep); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.curtain__stage { display: grid; align-items: center; min-height: clamp(90px, 19svh, 132px); }
+.curtain__word { color: var(--accent-deep); font: 700 clamp(4.5rem, 12vw, 7rem)/1 var(--font-display); }
+.curtain__word--go { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+.curtain__hint { max-width: 30ch; color: var(--ink-soft); font-size: .92rem; }
+.curtain__dots { display: flex; gap: 6px; }
+.curtain__dots span { width: 7px; aspect-ratio: 1; border: 1px solid var(--mint-deep); border-radius: 50%; }
+.curtain__dots .is-on { background: var(--mint-deep); }
+
+@media (max-width: 759px) {
+  .room-header { min-height: 54px; padding-block: 5px; gap: 6px; }
+  .room-header .brand__text, .code-chip__label, .room-header__leave-text { display: none; }
+  .room-header__actions { gap: 4px; }
+  .room-header .icon-button, .room-header__leave {
+    display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
+  }
+  .code-chip { gap: 4px; padding-inline: 8px; }
+  .code-chip__code { font-size: .78rem; }
+  .game.container { width: calc(100% - 20px); }
+}
+@media (max-width: 359px) {
+  .game__layout, .game__side { gap: 6px; }
+  .game__board-head { margin-bottom: 5px; }
+  .game__marked-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .turn-player { gap: 4px; }
+  .turn-player .avatar { width: 23px; height: 23px; font-size: .73rem; }
+  .reveal__stage { height: 56px; }
+}
+@media (min-width: 760px), (min-width: 550px) and (max-height: 500px) and (orientation: landscape) {
+  .game__layout {
+    max-width: 1000px; grid-template-areas: 'board side' 'board notes';
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, .88fr); grid-template-rows: auto 1fr;
+    gap: clamp(10px, 1.6vw, 22px) clamp(12px, 2.4vw, 28px);
+  }
+  .game__side { gap: 14px; }
+  .reveal {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: 'stage' 'action' 'chips';
+    gap: 12px;
+  }
+  .reveal__stage { height: auto; aspect-ratio: 1.8; max-height: 228px; }
+  .reveal__card { border-radius: 12px; }
+  .reveal__card--front { grid-template-columns: 1fr; grid-template-areas: 'eyebrow' 'art' 'name'; justify-items: center; gap: 4px; padding: 6px; }
+  .reveal__eyebrow { font-size: .63rem; }
+  .reveal__eyebrow svg { display: block; }
+  .reveal__art { width: clamp(55px, 8.6vw, 112px); }
+  .reveal__name { font-size: clamp(1.12rem, 2vw, 1.48rem); text-align: center; }
+  .reveal__card--back { flex-direction: column; gap: 6px; }
+  .reveal__card--back::before { inset: 7px; border-radius: 8px; }
+  .reveal__back-moon { width: clamp(43px, 7vw, 70px); height: auto; }
+  .reveal__back-star { width: 5px; height: 5px; }
+  .reveal__back-text { max-width: none; font-size: .95rem; }
+  .game__draw-button { font-size: .94rem; min-height: 48px; }
+  .search-timer { min-height: 48px; padding-inline: 12px; }
+  .search-timer__label { font-size: .8rem; }
+  .search-timer__label svg { width: 15px; height: 15px; }
+  .search-timer__seconds { font-size: 1rem; }
+  .result-chip { font-size: .75rem; }
+  .game__notes { padding: 14px; }
+}
+@media (min-width: 1000px) {
+  .turn-strip { padding: 5px; gap: 6px; }
+  .turn-player { gap: 8px; padding: 6px; }
+  .turn-player .avatar { width: 34px; height: 34px; font-size: .93rem; }
+}
+@media (min-width: 550px) and (max-height: 500px) and (orientation: landscape) {
+  .room-header { min-height: 48px; padding-block: 2px; }
+  .game { padding-top: 2px; }
+  .game__layout {
+    grid-template-columns: minmax(0, max(237px, calc(100svh - 79px))) minmax(0, 1fr);
+    max-width: min(850px, calc(200svh - 2px)); gap: 8px;
+  }
+  .game__side { gap: 6px; }
+  .game__draw, .game__board-panel { padding: 6px; }
+  .game__board-head { margin-bottom: 5px; }
+  .game__board-head .card-label { display: none; }
+  .game__board-title { margin: 0; font-size: 1.1rem; }
+  .game__board-wrap { padding: 3px; }
+  .game__board-wrap .board { gap: 3px; }
+  .reveal__stage { height: 74px; aspect-ratio: auto; }
+  .reveal__card--front { grid-template-columns: auto auto; justify-content: center; grid-template-areas: 'art eyebrow' 'art name'; gap: 2px 8px; }
+  .reveal__art { width: 54px; }
+  .reveal__eyebrow, .reveal__name { justify-self: start; }
+  .reveal__card--back { flex-direction: row; }
+  .reveal { gap: 5px; }
+  .game__notes { padding: 8px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-timer__bar { transition: none; }
+}
+@media (max-width: 610px) and (max-height: 500px) and (orientation: landscape) {
+  .game__marked-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}

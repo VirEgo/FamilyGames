@@ -1,0 +1,15 @@
+# Optional future blueprint; not deployed. A single free Node web service.
+services:
+  - type: web
+    name: family-games
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev --no-fund && npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NODE_ENV
+        value: production

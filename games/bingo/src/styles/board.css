@@ -1,0 +1,109 @@
+/* Individual paper tiles. All game-state marks are confined to their tile. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, .7vw, 8px);
+  width: 100%;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 8%;
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--tone-edge) 72%, #a28b72);
+  border-radius: clamp(6px, 1.1vw, 12px);
+  background-color: color-mix(in srgb, var(--surface) 68%, var(--tone-bg));
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--tone-edge) 58%, #b8a988);
+  color: var(--ink);
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+.tile:disabled { opacity: 1; cursor: default; }
+.tile--tappable { cursor: pointer; }
+.tile:focus-visible { z-index: 2; outline: 3px solid var(--ink); outline-offset: 0; }
+.tile__art { width: 100%; height: auto; transition: transform .18s ease; }
+.tile--tappable:active .tile__art { transform: scale(.94); }
+@media (hover: hover) {
+  .tile--tappable:hover { background-color: var(--tone-bg); }
+  .tile--tappable:hover .tile__art { transform: scale(1.045); }
+}
+
+.tile--marked {
+  border-color: var(--mint-deep);
+  background-color: var(--mint-soft);
+  box-shadow: 0 2px 0 var(--mint-deep);
+}
+.tile--marked .tile__art { opacity: .76; }
+.tile__mark {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  pointer-events: none;
+}
+.tile__mark path {
+  fill: none;
+  stroke: var(--mint-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .38;
+}
+.tile__seal,
+.tile--missed::after {
+  position: absolute;
+  inset: 2px 2px auto auto;
+  display: grid;
+  place-items: center;
+  width: clamp(14px, 2.8vw, 21px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mint-strong);
+  color: #fffaf0;
+  box-shadow: 0 0 0 1.5px var(--surface);
+  pointer-events: none;
+}
+.tile__seal svg { width: 74%; height: auto; stroke-width: 3; }
+.tile--recent { outline: 2px solid var(--tone-deep); outline-offset: -2px; }
+.tile__now {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tone-strong);
+}
+.tile--winning {
+  outline: 2px solid var(--butter-strong);
+  outline-offset: -2px;
+  background: var(--butter-soft);
+}
+.tile--winning .tile__seal { background: var(--butter-strong); }
+.tile--wrong,
+.tile--missed { outline: 2px dashed var(--rose-strong); outline-offset: -2px; }
+.tile--wrong { outline-style: solid; animation: tileWrong .26s ease-out; }
+.tile--missed::after {
+  content: '';
+  background-color: var(--rose-strong);
+  background-image:
+    linear-gradient(45deg, transparent 43%, #fffaf0 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, #fffaf0 43% 57%, transparent 57%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 55% 55%;
+}
+@keyframes tileWrong {
+  25% { translate: -2px 0; }
+  65% { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tile__art { transition: none; }
+  .tile--wrong { animation: none; }
+}
